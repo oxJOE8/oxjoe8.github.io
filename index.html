@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>oxJOE8 — Break. Learn. Publish.</title><meta name="description" content="مدونة جو لتوثيق مذاكرة السيكيورتي: Writeups وخزائن أوامر وملاحظات.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0618;color:#ece6ff;font-family:system-ui,Tahoma,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;opacity:.35;z-index:0}main{position:relative;z-index:1;max-width:960px;margin:auto;padding:48px 20px 80px}
+.logo{font-family:monospace;color:#c084fc}.logo b{color:#f472b6}
+h1{font-size:clamp(44px,9vw,92px);margin:12px 0;line-height:1.05;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b8a9e8;font-size:18px}input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #7c3aed;background:#150b2e;color:#fff;font-size:16px;margin:28px 0}
+section{margin-top:44px}h2{color:#e9d5ff}.card{background:rgba(88,28,135,.22);border:1px solid rgba(168,85,247,.45);border-radius:16px;padding:16px;margin:12px 0;backdrop-filter:blur(4px)}
+pre{direction:ltr;text-align:left;background:#070313;border:1px solid #4c1d95;border-radius:10px;padding:12px;overflow:auto;color:#d8b4fe}
+button{background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+.note{color:#b8a9e8}footer{margin-top:60px;color:#8b7bb8;font-family:monospace}
+</style></head><body><canvas id="m"></canvas><main>
+<div class="logo">ox<b>JOE8</b> ~/ $ whoami</div>
+<h1>Break. Learn.<br>Publish.</h1>
+<p class="sub">أهلًا، أنا جو — «الهندسة». هنا بوثّق كل اللي بذاكره في السيكيورتي: Writeups، ملاحظات، وخزائن أوامر جاهزة للنسخ. الشرح أحسن طريقة للتثبيت.</p>
+<input id="q" placeholder="ابحث في الخزائن… nmap / ffuf / sudo">
+<div id="vaults"></div>
+<section><h2>📝 أول مقال — أنا مين وبذاكر إيه</h2><div class="card"><p>دي oxJOE8، المكان اللي بوثّق فيه مذاكرتي بدل ما تضيع في التيرمنال. هتلاقي هنا حلول لابات خطوة بخطوة من الـ Recon لحد «اللي اتعلمته»، وخزائن أوامر بشرح عربي قصير بتكبر مع كل حاجة جديدة أتعلمها.</p><p class="note">كل المحتوى للدراسة والتطبيق على لابات وأجهزة معايا تصريح أختبرها بس.</p></div></section>
+<footer>oxJOE8 © 2026 — built with 💜</footer></main>
+<script>
+const V=[["Recon & Scanning", "🟣", [["Nmap — اكتشاف سريع", "nmap -sC -sV -oN scans/initial.txt <TARGET>", "سكربتات افتراضية + نسخ الخدمات + حفظ النتيجة."], ["Nmap — كل البورتات", "nmap -p- --min-rate 5000 -oN scans/allports.txt <TARGET>", "بعدها -sC -sV على اللي طلع بس."], ["Nmap — UDP مهم", "sudo nmap -sU --top-ports 50 -oN scans/udp.txt <TARGET>", ""], ["RustScan ثم Nmap", "rustscan -a <TARGET> -- -sC -sV -oN scans/rustscan.txt", ""]]], ["Web Enumeration", "💜", [["Gobuster — مجلدات", "gobuster dir -u http://<TARGET> -w /usr/share/wordlists/dirb/common.txt -x php,txt,html -t 50 -o scans/gobuster.txt", ""], ["ffuf — مجلدات", "ffuf -u http://<TARGET>/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -mc 200,301,302,403", ""], ["ffuf — Subdomains", "ffuf -u http://<TARGET> -H \"Host: FUZZ.<DOMAIN>\" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs <SIZE>", "غيّر SIZE لحجم الرد الافتراضي لفلترة الوهمي."], ["WhatWeb", "whatweb http://<TARGET>", "بصمة التقنيات."], ["Nikto", "nikto -h http://<TARGET> -o scans/nikto.txt", "فحص سريع للثغرات المعروفة."]]], ["Linux Basics & Privesc", "🔮", [["أنا مين؟", "id; whoami; hostname; uname -a\nsudo -l", ""], ["ملفات SUID", "find / -perm -4000 -type f 2>/dev/null", "قارن الغريب مع GTFOBins."], ["Capabilities", "getcap -r / 2>/dev/null", ""], ["Cron jobs", "cat /etc/crontab; ls -la /etc/cron.*; crontab -l", ""], ["بورتات محلية", "ss -tlnp", ""], ["قابل للكتابة", "find / -writable -type f 2>/dev/null | grep -vE '^/(proc|sys|dev)'", ""]]]];
+function render(f=""){document.getElementById('vaults').innerHTML=V.map(([t,e,items])=>{
+ const shown=items.filter(x=>(t+x.join(' ')).toLowerCase().includes(f.toLowerCase()));
+ if(!shown.length)return"";
+ return `<section><h2>${e} ${t}</h2>`+shown.map(([n,c,d])=>`<div class="card"><b>${n}</b><pre>${c.replace(/</g,'&lt;')}</pre>${d?`<p class="note">${d}</p>`:''}<button onclick="navigator.clipboard.writeText(this.parentElement.querySelector('pre').textContent);this.textContent='اتنسخ ✓'">انسخ</button></div>`).join('')+"</section>"}).join('')||'<p class="note">مفيش نتائج… جرّب كلمة تانية.</p>'}
+render();document.getElementById('q').oninput=e=>render(e.target.value);
+const c=document.getElementById('m'),x=c.getContext('2d');let W,H,cols,drops;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
+size();addEventListener('resize',size);
+setInterval(()=>{x.fillStyle='rgba(10,6,24,.12)';x.fillRect(0,0,W,H);x.fillStyle='#a855f7';x.font='15px monospace';
+drops.forEach((y,i)=>{x.fillText('01<>/{}#$'[Math.floor(Math.random()*9)],i*18,y*18);drops[i]=y*18>H&&Math.random()>.976?0:y+1})},50);
+</script></body></html>
