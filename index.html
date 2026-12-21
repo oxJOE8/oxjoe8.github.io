@@ -15,7 +15,7 @@ button{background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:0;bor
 <h1>Break. Learn.<br>Publish.</h1>
 <p class="sub">أهلًا، أنا جو — «الهندسة». هنا بوثّق كل اللي بذاكره في السيكيورتي: Writeups، ملاحظات، وخزائن أوامر جاهزة للنسخ. الشرح أحسن طريقة للتثبيت.</p>
 <input id="q" placeholder="ابحث في الخزائن… nmap / ffuf / sudo">
-<div id="vaults"></div>
+<section><h2>📰 المقالات المنشورة</h2><div id="articles"><p class="note">بجيب المقالات من GitHub…</p></div><div id="article"></div></section><div id="vaults"></div>
 <section><h2>📝 أول مقال — أنا مين وبذاكر إيه</h2><div class="card"><p>دي oxJOE8، المكان اللي بوثّق فيه مذاكرتي بدل ما تضيع في التيرمنال. هتلاقي هنا حلول لابات خطوة بخطوة من الـ Recon لحد «اللي اتعلمته»، وخزائن أوامر بشرح عربي قصير بتكبر مع كل حاجة جديدة أتعلمها.</p><p class="note">كل المحتوى للدراسة والتطبيق على لابات وأجهزة معايا تصريح أختبرها بس.</p></div></section>
 <footer>oxJOE8 © 2026 — built with 💜</footer></main>
 <script>
@@ -24,6 +24,38 @@ function render(f=""){document.getElementById('vaults').innerHTML=V.map(([t,e,it
  const shown=items.filter(x=>(t+x.join(' ')).toLowerCase().includes(f.toLowerCase()));
  if(!shown.length)return"";
  return `<section><h2>${e} ${t}</h2>`+shown.map(([n,c,d])=>`<div class="card"><b>${n}</b><pre>${c.replace(/</g,'&lt;')}</pre>${d?`<p class="note">${d}</p>`:''}<button onclick="navigator.clipboard.writeText(this.parentElement.querySelector('pre').textContent);this.textContent='اتنسخ ✓'">انسخ</button></div>`).join('')+"</section>"}).join('')||'<p class="note">مفيش نتائج… جرّب كلمة تانية.</p>'}
+
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function md(t){t=t.replace(/^---[\s\S]*?---\n/,'');let out='',code=false;
+ for(const line of t.split('\n')){
+  if(line.startsWith('```')){out+=code?'</pre>':'<pre>';code=!code;continue}
+  if(code){out+=esc(line)+'\n';continue}
+  if(line.startsWith('# '))out+='<h2>'+esc(line.slice(2))+'</h2>';
+  else if(line.startsWith('## '))out+='<h3>'+esc(line.slice(3))+'</h3>';
+  else if(line.trim())out+='<p>'+esc(line).replace(/`([^`]+)`/g,'<code>$1</code>')+'</p>';
+ } if(code)out+='</pre>'; return out}
+async function loadPosts(){
+ const box=document.getElementById('articles');
+ try{
+  const r=await fetch('https://api.github.com/repos/oxJOE8/oxjoe8.github.io/contents/posts?ref=main');
+  if(!r.ok)throw 0;
+  const files=(await r.json()).filter(f=>f.name.endsWith('.md'));
+  if(!files.length){box.innerHTML='<p class="note">لسه مفيش مقالات منشورة. أول مقال جاي قريب 👾</p>';return}
+  box.innerHTML='';
+  for(const f of files.reverse()){
+   const raw=await (await fetch(f.download_url)).text();
+   const title=(raw.match(/^title:\s*"?(.+?)"?\s*$/m)||raw.match(/^#\s+(.+)$/m)||[,'مقال'])[1];
+   const slug=f.name.replace(/\.md$/,'');
+   const d=document.createElement('div');d.className='card';d.id='post-'+slug;
+   d.innerHTML='<b>'+esc(title)+'</b><br><br>';
+   const b=document.createElement('button');b.textContent='اقرأ المقال';
+   b.onclick=()=>{document.getElementById('article').innerHTML='<div class="card">'+md(raw)+'</div>';document.getElementById('article').scrollIntoView({behavior:'smooth'})};
+   d.appendChild(b);box.appendChild(d);
+   if(location.hash==='#post-'+slug)b.click();
+  }
+ }catch(e){box.innerHTML='<p class="note">لسه مفيش مقالات منشورة. أول مقال جاي قريب 👾</p>'}
+}
+loadPosts();
 render();document.getElementById('q').oninput=e=>render(e.target.value);
 const c=document.getElementById('m'),x=c.getContext('2d');let W,H,cols,drops;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
