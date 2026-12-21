@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#070313"/>
+<text x="55" y="65" font-family="monospace" font-size="33" fill="#f472b6">Charming Kitten — Dream Job kill chain</text>
+<g font-family="sans-serif" font-size="22" fill="#ece6ff">
+<rect x="40" y="150" width="180" height="120" rx="16" fill="#2e1065" stroke="#a855f7"/><text x="62" y="200">Fake LinkedIn</text><text x="82" y="235">recruiter</text>
+<rect x="270" y="150" width="180" height="120" rx="16" fill="#2e1065" stroke="#ec4899"/><text x="292" y="200">Careers 2 Find</text><text x="312" y="235">fake site</text>
+<rect x="500" y="150" width="180" height="120" rx="16" fill="#2e1065" stroke="#a855f7"/><text x="535" y="200">Malicious ZIP</text><text x="520" y="235">SignedConnection</text>
+<rect x="730" y="150" width="180" height="120" rx="16" fill="#2e1065" stroke="#ec4899"/><text x="755" y="200">DLL side-load</text><text x="772" y="235">secur32.dll</text>
+<rect x="960" y="150" width="200" height="120" rx="16" fill="#500724" stroke="#f472b6"/><text x="985" y="200">SnailResin</text><text x="990" y="235">cloud C2</text>
+</g>
+<g stroke="#f472b6" stroke-width="5"><path d="M225 210 H260"/><path d="M455 210 H490"/><path d="M685 210 H720"/><path d="M915 210 H950"/></g>
+<text x="55" y="370" font-family="sans-serif" font-size="24" fill="#b8a9e8">No single exploit — trust abuse at every step: people, platforms, signed apps, cloud services.</text>
+<text x="55" y="430" font-family="monospace" font-size="20" fill="#8b7bb8">oxJOE8 — Break. Learn. Publish.</text>
+</svg>

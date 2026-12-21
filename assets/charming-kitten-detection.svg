@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#070313"/>
+<text x="55" y="65" font-family="monospace" font-size="33" fill="#f472b6">Where defenders can break the chain</text>
+<g font-family="sans-serif" font-size="24" fill="#ece6ff">
+<rect x="55" y="120" width="1090" height="72" rx="14" fill="#2e1065" stroke="#a855f7"/><text x="85" y="165">Recruiter verification + report fake profiles</text>
+<rect x="55" y="212" width="1090" height="72" rx="14" fill="#2e1065" stroke="#ec4899"/><text x="85" y="257">Block unsigned DLLs loading from user folders</text>
+<rect x="55" y="304" width="1090" height="72" rx="14" fill="#2e1065" stroke="#a855f7"/><text x="85" y="349">EDR: trusted EXE spawning hidden shells</text>
+<rect x="55" y="396" width="1090" height="72" rx="14" fill="#2e1065" stroke="#ec4899"/><text x="85" y="441">Egress monitoring for cloud-service abuse</text>
+</g>
+</svg>
