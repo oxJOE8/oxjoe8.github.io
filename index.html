@@ -676,7 +676,9 @@ renderTiles(); renderArticles();
       if(line.indexOf('```')===0){out+=code?'</pre>':'<pre>';code=!code;return;}
       if(code){out+=esc(line)+'\n';return;}
       if(line.indexOf('# ')===0)out+='<h3>'+esc(line.slice(2))+'</h3>';
+      else if(line.indexOf('### ')===0)out+='<h5>'+esc(line.slice(4))+'</h5>';
       else if(line.indexOf('## ')===0)out+='<h4>'+esc(line.slice(3))+'</h4>';
+      else if(line.indexOf('![')===0){var m=line.match(/!\[([^\]]*)\]\(([^)]+)\)/);if(m)out+='<p><img alt="'+esc(m[1])+'" src="'+esc(m[2])+'" style="max-width:100%;border-radius:14px;border:1px solid rgba(168,85,247,.5)"></p>';}
       else if(line.indexOf('- ')===0)out+='<p>• '+esc(line.slice(2)).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>';
       else if(line.trim())out+='<p>'+esc(line).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')+'</p>';
     });
