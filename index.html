@@ -1,96 +1,843 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>oxJOE8 — Break. Learn. Publish.</title><meta name="description" content="مدونة جو لتوثيق مذاكرة السيكيورتي: Writeups وخزائن أوامر وملاحظات.">
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="oxJOE8 — مدونة سيكيورتي: أبحاث، Writeups، ملاحظات وخزائن أوامر من رحلة التعلم." />
+<link rel="icon" href="data:," />
+<title>oxJOE8 — Security Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
-*{box-sizing:border-box}body{margin:0;background:#070313;color:#ece6ff;font-family:system-ui,Tahoma,sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;opacity:.4;z-index:0}.glow{position:fixed;inset:0;background:radial-gradient(600px 300px at 80% 0,rgba(236,72,153,.25),transparent),radial-gradient(700px 400px at 10% 20%,rgba(168,85,247,.28),transparent);z-index:0}
-main{position:relative;z-index:1;max-width:1020px;margin:auto;padding:36px 20px 80px}
-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.logo{font-family:monospace;font-size:22px;color:#c084fc}.logo b{color:#f472b6}
-.links{display:flex;gap:8px;flex-wrap:wrap}.links a{color:#e9d5ff;text-decoration:none;border:1px solid rgba(168,85,247,.5);padding:8px 14px;border-radius:999px;background:rgba(88,28,135,.25)}
-.links a:hover{background:rgba(219,39,119,.35)}
-.boot{font-family:monospace;direction:ltr;text-align:left;color:#4ade80;background:rgba(0,0,0,.55);border:1px solid #4c1d95;border-radius:14px;padding:14px;margin:28px 0;min-height:92px;white-space:pre-wrap}
-h1{font-size:clamp(48px,10vw,104px);margin:10px 0;line-height:1.02;background:linear-gradient(90deg,#a855f7,#ec4899,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#cdbcf5;font-size:19px;line-height:1.9;max-width:760px}
-.term{display:flex;gap:8px;margin:26px 0}.term span{font-family:monospace;color:#f472b6;padding:14px 0}
-input{flex:1;padding:14px 16px;border-radius:14px;border:1px solid #7c3aed;background:rgba(21,11,46,.9);color:#fff;font-size:16px}
-section{margin-top:46px}h2{color:#f5d0fe;font-size:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:rgba(88,28,135,.24);border:1px solid rgba(168,85,247,.5);border-radius:18px;padding:18px;margin:12px 0;backdrop-filter:blur(5px);box-shadow:0 0 24px rgba(168,85,247,.15)}
-.card:hover{border-color:#ec4899}
-pre{direction:ltr;text-align:left;background:#05020f;border:1px solid #4c1d95;border-radius:12px;padding:13px;overflow:auto;color:#d8b4fe;line-height:1.6}
-button{background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;font-size:15px}
-.note{color:#b8a9e8;line-height:1.8}.tag{display:inline-block;border:1px solid #a855f7;color:#e9d5ff;border-radius:999px;padding:2px 10px;margin:3px;font-size:13px}
-footer{margin-top:64px;color:#8b7bb8;font-family:monospace;text-align:center}
-#article p{line-height:2}#article code{direction:ltr;color:#f9a8d4}
-</style></head><body><canvas id="m"></canvas><div class="glow"></div><main>
-<nav><div class="logo">ox<b>JOE8</b> ~/ $</div><div class="links">
-<a href="#articles">المقالات</a><a href="#research">Research</a><a href="#writeups">Writeups</a><a href="#notes">Notes</a><a href="#tools">Tools</a><a href="#vaults">Vaults</a>
-</div></nav>
-<div class="boot" id="boot"></div>
-<h1>Break. Learn.<br>Publish.</h1>
-<p class="sub">أهلًا، أنا جو — «الهندسة». هنا بوثّق كل اللي بذاكره في السيكيورتي: Writeups، أبحاث، ملاحظات، أدوات، وخزائن أوامر جاهزة للنسخ. الشرح أحسن طريقة للتثبيت 👾</p>
-<div class="term"><span>oxJOE8@lab:~$</span><input id="q" placeholder="ابحث… nmap / ffuf / sudo / llm"></div>
-
-<section id="articles"><h2>📰 المقالات المنشورة</h2><div id="posts"><p class="note">بجيب المقالات من GitHub…</p></div><div id="article"></div></section>
-
-<section><h2>🧭 الأقسام</h2><div class="grid">
-<div class="card" id="research"><h3>🔬 Research</h3><p class="note">أبحاث وتقنيات جديدة بجرّبها وبوثّقها.</p></div>
-<div class="card" id="writeups"><h3>🏴 Writeups</h3><p class="note">حلول لابات خطوة بخطوة من الـ Recon للآخر.</p></div>
-<div class="card" id="notes"><h3>📝 Notes</h3><p class="note">ملاحظات مذاكرة سريعة ومراجعات.</p></div>
-<div class="card" id="tools"><h3>🧰 Tools</h3><p class="note">أدوات بستخدمها وإزاي بظبطها.</p></div>
-</div></section>
-
-<div id="vaults"></div>
-
-<section><h2>👾 أنا مين وبذاكر إيه</h2><div class="card"><p class="note">دي oxJOE8، المكان اللي بوثّق فيه مذاكرتي بدل ما تضيع في التيرمنال. هتلاقي هنا حلول لابات، وخزائن أوامر بشرح عربي قصير بتكبر مع كل حاجة جديدة أتعلمها.</p><p class="note">كل المحتوى للدراسة والتطبيق على لابات وأجهزة معايا تصريح أختبرها بس.</p></div></section>
-<footer>oxJOE8 © 2026 — Break. Learn. Publish. 💜</footer></main>
-<script>
-const bootLines=["$ whoami","joe — الهندسة","$ ./oxJOE8 --start","loading vaults... OK","loading writeups... OK","welcome to oxJOE8 👾"];
-let bi=0;const bootEl=document.getElementById('boot');
-(function typeBoot(){if(bi<bootLines.length){bootEl.textContent+=bootLines[bi++]+"\n";setTimeout(typeBoot,420)}})();
-const V=[["Recon & Scanning","🟣",[["Nmap — اكتشاف سريع","nmap -sC -sV -oN scans/initial.txt <TARGET>","سكربتات افتراضية + نسخ الخدمات + حفظ النتيجة."],["Nmap — كل البورتات","nmap -p- --min-rate 5000 -oN scans/allports.txt <TARGET>","بعدها -sC -sV على اللي طلع بس."],["Nmap — UDP مهم","sudo nmap -sU --top-ports 50 -oN scans/udp.txt <TARGET>",""],["RustScan ثم Nmap","rustscan -a <TARGET> -- -sC -sV -oN scans/rustscan.txt",""]]],
-["Web Enumeration","💜",[["Gobuster — مجلدات","gobuster dir -u http://<TARGET> -w /usr/share/wordlists/dirb/common.txt -x php,txt,html -t 50 -o scans/gobuster.txt",""],["ffuf — مجلدات","ffuf -u http://<TARGET>/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -mc 200,301,302,403",""],["ffuf — Subdomains","ffuf -u http://<TARGET> -H \"Host: FUZZ.<DOMAIN>\" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs <SIZE>","غيّر SIZE لحجم الرد الافتراضي."],["WhatWeb","whatweb http://<TARGET>","بصمة التقنيات."],["Nikto","nikto -h http://<TARGET> -o scans/nikto.txt","فحص سريع للثغرات المعروفة."]]],
-["Linux Basics & Privesc","🔮",[["أنا مين؟","id; whoami; hostname; uname -a\nsudo -l",""],["ملفات SUID","find / -perm -4000 -type f 2>/dev/null","قارن الغريب مع GTFOBins."],["Capabilities","getcap -r / 2>/dev/null",""],["Cron jobs","cat /etc/crontab; ls -la /etc/cron.*; crontab -l",""],["بورتات محلية","ss -tlnp",""],["قابل للكتابة","find / -writable -type f 2>/dev/null | grep -vE '^/(proc|sys|dev)'",""]]]];
-const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function render(f=""){document.getElementById('vaults').innerHTML=V.map(([t,e,items])=>{
- const shown=items.filter(x=>(t+x.join(' ')).toLowerCase().includes(f.toLowerCase()));
- if(!shown.length)return"";
- return `<section><h2>${e} Vault — ${t}</h2>`+shown.map(([n,c,d])=>`<div class="card"><b>${n}</b><pre>${esc(c)}</pre>${d?`<p class="note">${d}</p>`:''}<button onclick="navigator.clipboard.writeText(this.parentElement.querySelector('pre').textContent);this.textContent='اتنسخ ✓'">انسخ</button></div>`).join('')+"</section>"}).join('')||'<p class="note">مفيش نتائج… جرّب كلمة تانية.</p>'}
-render();document.getElementById('q').oninput=e=>render(e.target.value);
-function md(t){t=t.replace(/^---[\s\S]*?---\n/,'');let out='',code=false;
- for(const line of t.split('\n')){
-  if(line.startsWith('```')){out+=code?'</pre>':'<pre>';code=!code;continue}
-  if(code){out+=esc(line)+'\n';continue}
-  if(line.startsWith('# '))out+='<h2>'+esc(line.slice(2))+'</h2>';
-  else if(line.startsWith('## '))out+='<h3>'+esc(line.slice(3))+'</h3>';
-  else if(line.startsWith('- '))out+='<p>• '+esc(line.slice(2)).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>';
-  else if(line.trim())out+='<p>'+esc(line).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')+'</p>';
- } if(code)out+='</pre>'; return out}
-async function loadPosts(){
- const box=document.getElementById('posts');
- try{
-  const r=await fetch('https://api.github.com/repos/oxJOE8/oxjoe8.github.io/contents/posts?ref=main');
-  if(!r.ok)throw 0;
-  const files=(await r.json()).filter(f=>f.name.endsWith('.md'));
-  if(!files.length){box.innerHTML='<p class="note">لسه مفيش مقالات منشورة. أول مقال جاي قريب 👾</p>';return}
-  box.innerHTML='';
-  for(const f of files.reverse()){
-   const raw=await (await fetch(f.download_url)).text();
-   const title=(raw.match(/^title:\s*"?(.+?)"?\s*$/m)||raw.match(/^#\s+(.+)$/m)||[,'مقال'])[1];
-   const section=(raw.match(/^section:\s*(.+)$/m)||[,'Notes'])[1];
-   const slug=f.name.replace(/\.md$/,'');
-   const d=document.createElement('div');d.className='card';d.id='post-'+slug;
-   d.innerHTML='<span class="tag">'+esc(section)+'</span><h3>'+esc(title)+'</h3>';
-   const b=document.createElement('button');b.textContent='اقرأ المقال';
-   b.onclick=()=>{document.getElementById('article').innerHTML='<div class="card">'+md(raw)+'</div>';document.getElementById('article').scrollIntoView({behavior:'smooth'})};
-   d.appendChild(b);box.appendChild(d);
-   if(location.hash==='#post-'+slug)b.click();
+  :root{
+    --bg:#07030f; --bg2:#0d0620; --panel:#120826; --panel2:#180b33;
+    --line:rgba(168,85,247,.28); --line-soft:rgba(168,85,247,.14);
+    --ink:#f3efff; --muted:#b8a6dd; --faint:#7e6aa8;
+    --violet:#a855f7; --violet-bright:#c084fc; --pink:#ec4899; --pink-bright:#f472b6;
+    --cyan:#22d3ee; --green:#4ade80;
+    --glow:0 0 24px rgba(168,85,247,.45),0 0 64px rgba(236,72,153,.22);
+    --radius:18px;
   }
- }catch(e){box.innerHTML='<p class="note">لسه مفيش مقالات منشورة. أول مقال جاي قريب 👾</p>'}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  [lang="ar"]{font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  ::selection{background:var(--violet);color:#fff}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- background layers ---------- */
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.34;pointer-events:none}
+  .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(236,72,153,.20),transparent 60%),
+      radial-gradient(1000px 640px at 8% 0%,rgba(168,85,247,.26),transparent 62%),
+      radial-gradient(800px 600px at 50% 115%,rgba(124,58,237,.18),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 40%,#05020c);}
+  .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:
+      linear-gradient(rgba(168,85,247,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(168,85,247,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- boot overlay ---------- */
+  #boot{position:fixed;inset:0;z-index:50;background:#040109;display:flex;align-items:center;justify-content:center;
+    transition:opacity .55s ease;cursor:pointer}
+  #boot.done{opacity:0;pointer-events:none}
+  .boot-box{width:min(620px,92vw)}
+  .boot-logo{font-family:"JetBrains Mono",monospace;font-size:clamp(28px,7vw,44px);font-weight:700;letter-spacing:.02em}
+  .boot-logo .prompt{color:var(--pink-bright);text-shadow:0 0 18px rgba(236,72,153,.8)}
+  .boot-logo .cursor{display:inline-block;width:.55em;height:1em;background:var(--violet-bright);
+    vertical-align:-.12em;margin-left:.12em;box-shadow:var(--glow);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #bootLines{margin:22px 0 0;font-family:"JetBrains Mono",monospace;font-size:clamp(11.5px,3.4vw,13.5px);line-height:1.85;color:var(--muted);min-height:150px;white-space:pre-wrap}
+  #bootLines .ok{color:var(--green)}
+  #bootLines .hl{color:var(--violet-bright)}
+  .boot-bar{height:4px;border-radius:99px;background:rgba(168,85,247,.18);margin-top:20px;overflow:hidden}
+  .boot-bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:var(--glow);transition:width .25s ease}
+  .boot-skip{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,3,15,.72);border-bottom:1px solid var(--line-soft)}
+  .header-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .logo{font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:700;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:44px}
+  .logo .prompt{color:var(--pink-bright);text-shadow:0 0 14px rgba(236,72,153,.85);margin-right:8px}
+  .logo .cursor{display:inline-block;width:11px;height:22px;background:var(--violet-bright);margin-left:7px;
+    box-shadow:var(--glow);animation:blink 1.1s steps(1) infinite}
+  nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav.main a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  nav.main a:hover{color:#fff;background:rgba(168,85,247,.14)}
+  .search-btn{margin-left:6px;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(168,85,247,.10);color:var(--violet-bright);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .search-btn:hover{background:rgba(168,85,247,.22);color:#fff}
+  @media(max-width:760px){nav.main{display:none}.search-btn{margin-left:auto}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 34px}
+  .hero-status{display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:12.5px;
+    color:var(--violet-bright);border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(168,85,247,.08)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{margin:26px 0 0;font-size:clamp(52px,11.5vw,124px);line-height:.98;font-weight:900;letter-spacing:-.02em}
+  h1 .l2{background:linear-gradient(92deg,var(--violet-bright),var(--pink-bright) 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(192,132,252,.35))}
+  h1 .l3{color:var(--ink)}
+  .hero-sub{margin:26px 0 0;font-size:clamp(17px,2.6vw,21px);line-height:1.9;color:var(--muted);max-width:640px}
+  .hero-sub b{color:#fff}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:14px;
+    font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+  .btn-primary{background:linear-gradient(92deg,#7c3aed,var(--pink));color:#fff;border-color:transparent;box-shadow:0 10px 34px rgba(168,85,247,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(236,72,153,.45)}
+  .btn-ghost{background:rgba(168,85,247,.08);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(168,85,247,.18);transform:translateY(-2px)}
+
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:start}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+  /* terminal card */
+  .term{margin-top:8px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(180deg,rgba(24,11,51,.92),rgba(10,4,24,.94));box-shadow:0 24px 60px rgba(0,0,0,.5),var(--glow)}
+  .term-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line-soft);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint)}
+  .tdot{width:11px;height:11px;border-radius:50%}
+  .term-body{padding:18px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.95;min-height:196px}
+  .term-body .p{color:var(--pink-bright)}
+  .term-body .c{color:#fff}
+  .term-body .o{color:var(--muted)}
+  .term-body .g{color:var(--green)}
+  .term-body .v{color:var(--violet-bright)}
+  .type-cursor{display:inline-block;width:8px;height:15px;background:var(--violet-bright);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--line-soft);border-radius:16px;padding:18px;background:rgba(18,8,38,.66)}
+  .stat b{display:block;font-size:32px;font-weight:900;line-height:1;
+    background:linear-gradient(92deg,var(--violet-bright),var(--pink-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:600}
+
+  /* ---------- command bar ---------- */
+  .cmdbar{margin:38px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:rgba(13,6,32,.88);box-shadow:var(--glow);overflow:hidden}
+  .cmdbar-row{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 20px}
+  .cmdbar-row .sigil{font-family:"JetBrains Mono",monospace;color:var(--pink-bright);font-weight:700;font-size:17px;white-space:nowrap}
+  #cmdInput{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;min-height:48px;
+    font-family:"JetBrains Mono",monospace;font-size:15.5px}
+  #cmdInput::placeholder{color:var(--faint)}
+  .cmd-run{min-height:44px;padding:10px 20px;border-radius:12px;border:0;font-weight:700;color:#fff;
+    background:linear-gradient(92deg,#7c3aed,var(--pink))}
+  #cmdOut{display:none;border-top:1px solid var(--line-soft);padding:16px 20px;
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.9;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+  #cmdOut.show{display:block}
+  #cmdOut .g{color:var(--green)} #cmdOut .v{color:var(--violet-bright)} #cmdOut .pk{color:var(--pink-bright)}
+  .cmd-hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .hint{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line-soft);
+    background:rgba(168,85,247,.07);border-radius:99px;padding:9px 14px;min-height:38px}
+  .hint:hover{color:#fff;border-color:var(--line);background:rgba(168,85,247,.16)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 6px;scroll-margin-top:84px}
+  .sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:clamp(30px,5vw,44px);font-weight:900;letter-spacing:-.01em}
+  .sec-head h2 .accent{background:linear-gradient(92deg,var(--violet-bright),var(--pink-bright));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.8;max-width:520px}
+  .sec-tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--pink-bright);letter-spacing:.14em}
+
+  /* category tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  @media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .tile{text-align:left;border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px 18px;min-height:132px;
+    background:linear-gradient(180deg,rgba(24,11,51,.75),rgba(12,5,28,.85));color:var(--ink);
+    display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  .tile:hover{transform:translateY(-3px);border-color:var(--line)}
+  .tile.active{border-color:var(--violet);box-shadow:var(--glow);background:linear-gradient(180deg,rgba(124,58,237,.30),rgba(18,8,38,.9))}
+  .tile svg{color:var(--violet-bright)}
+  .tile b{font-size:18px}
+  .tile span{color:var(--muted);font-size:13.5px;line-height:1.7}
+  .tile .count{margin-top:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--pink-bright)}
+
+  /* articles */
+  .articles{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.articles{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.articles{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;text-align:left;width:100%;
+    background:rgba(18,8,38,.72);color:var(--ink);padding:0;transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--line)}
+  .card-cover{height:132px;position:relative;display:flex;align-items:flex-end;padding:16px;
+    background:
+      radial-gradient(420px 200px at 85% 0%,rgba(236,72,153,.45),transparent 60%),
+      radial-gradient(420px 220px at 10% 110%,rgba(124,58,237,.55),transparent 60%),
+      linear-gradient(135deg,#1e0a45,#0d0620);
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--violet-bright)}
+  .card-body{padding:18px}
+  .card-body h3{margin:0 0 8px;font-size:19px;line-height:1.45}
+  .card-body p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8}
+  .card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--violet-bright);
+    border:1px solid var(--line-soft);border-radius:99px;padding:5px 10px;background:rgba(168,85,247,.08)}
+  .empty{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;
+    background:rgba(18,8,38,.5)}
+  .empty .big{font-family:"JetBrains Mono",monospace;font-size:clamp(18px,4vw,24px);font-weight:700}
+  .empty .big .pk{color:var(--pink-bright)}
+  .empty p{color:var(--muted);line-height:1.9;margin:12px auto 0;max-width:520px;font-size:15.5px}
+
+  /* vaults */
+  .vault-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .vault-search{flex:1;min-width:min(320px,100%);display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line);border-radius:14px;background:rgba(13,6,32,.88);padding:0 16px}
+  .vault-search svg{color:var(--violet-bright);flex:none}
+  #vaultSearch{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;min-height:50px;font-size:15px}
+  #vaultSearch::placeholder{color:var(--faint)}
+  .vault{margin-top:22px;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:rgba(15,6,34,.78)}
+  .vault-head{padding:22px 22px 6px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .vault-ico{width:48px;height:48px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:rgba(168,85,247,.12);color:var(--violet-bright);box-shadow:var(--glow)}
+  .vault-head h3{margin:2px 0 4px;font-size:21px}
+  .vault-head p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.85;max-width:680px}
+  .vault-count{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--pink-bright);
+    border:1px solid var(--line-soft);border-radius:99px;padding:7px 12px;white-space:nowrap}
+  .vault-items{padding:14px 14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:820px){.vault-items{grid-template-columns:1fr}}
+  .vitem{border:1px solid var(--line-soft);border-radius:14px;padding:16px;background:rgba(7,3,15,.55)}
+  .vitem h4{margin:0 0 10px;font-size:15px;line-height:1.6}
+  .code-row{display:flex;gap:8px;align-items:stretch}
+  .code-row code{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:1.75;color:#e9d5ff;
+    background:#0a0418;border:1px solid rgba(168,85,247,.18);border-radius:10px;padding:11px 13px;
+    white-space:pre-wrap;word-break:break-all}
+  .copy-btn{flex:none;align-self:flex-start;min-height:40px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(168,85,247,.12);color:var(--violet-bright);font-weight:700;font-size:13px}
+  .copy-btn:hover{background:rgba(168,85,247,.26);color:#fff}
+  .copy-btn.done{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.5);color:var(--green)}
+  .vitem .note{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+  .no-results{display:none;margin-top:22px;border:1.5px dashed var(--line);border-radius:var(--radius);
+    padding:34px 20px;text-align:center;color:var(--muted);line-height:1.9}
+  .no-results.show{display:block}
+
+  /* topics + about */
+  .topics{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .topic{border:1px solid var(--line-soft);background:rgba(168,85,247,.08);border-radius:99px;
+    padding:11px 18px;font-weight:600;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+  .topic i{width:7px;height:7px;border-radius:50%;background:var(--pink-bright);box-shadow:0 0 10px var(--pink);flex:none}
+  .about{margin-top:28px;border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px;
+    background:linear-gradient(135deg,rgba(124,58,237,.20),rgba(18,8,38,.85) 55%);display:grid;
+    grid-template-columns:auto 1fr;gap:24px;align-items:center}
+  @media(max-width:640px){.about{grid-template-columns:1fr;padding:24px}}
+  .avatar{width:104px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center;
+    font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#7c3aed,var(--pink));box-shadow:var(--glow)}
+  .about h3{margin:0 0 8px;font-size:24px}
+  .about p{margin:0;color:var(--muted);line-height:1.95;font-size:15.5px}
+  .about p b{color:#fff}
+  .ethics{margin-top:16px;display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.85}
+  .ethics svg{color:var(--green);flex:none;margin-top:3px}
+
+  footer{margin-top:76px;border-top:1px solid var(--line-soft);padding:34px 0 46px;position:relative;z-index:1}
+  .foot-in{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+  .foot-in .mono{color:var(--muted)}
+  #toTop{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:30;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(24,11,51,.92);color:var(--violet-bright);display:none;align-items:center;justify-content:center;box-shadow:var(--glow)}
+  #toTop.show{display:inline-flex}
+
+  /* article reader */
+  .reader{position:fixed;inset:0;z-index:40;background:rgba(4,1,9,.86);backdrop-filter:blur(8px);
+    display:none;overflow-y:auto;padding:26px 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .reader.open{display:block}
+  .reader-box{max-width:780px;margin:0 auto;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(180deg,#150833,#0a0418);padding:34px clamp(20px,5vw,44px);box-shadow:var(--glow)}
+  .reader-close{min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(168,85,247,.12);color:#fff;font-weight:700}
+  .reader h2{font-size:clamp(26px,5vw,38px);line-height:1.35;margin:20px 0 10px}
+  .reader-body{line-height:2;color:#e6dcff;font-size:16.5px}
+  .reader-body pre{background:#07030f;border:1px solid var(--line-soft);border-radius:12px;padding:16px;overflow-x:auto;
+    font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.8;direction:ltr;text-align:left}
+  .reader-body code{font-family:"JetBrains Mono",monospace;background:rgba(168,85,247,.16);border-radius:6px;padding:2px 7px;font-size:.92em}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .dot,.logo .cursor,.boot-logo .cursor,.type-cursor{animation:none}
+    .btn,.tile,.card{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="boot" role="button" aria-label="تخطي شاشة البداية" tabindex="0">
+  <div class="boot-box">
+    <div class="boot-logo"><span class="prompt">&gt;</span> oxJOE8<span class="cursor"></span></div>
+    <div id="bootLines"></div>
+    <div class="boot-bar"><i id="bootBarFill"></i></div>
+    <div class="boot-skip">// click anywhere to skip</div>
+  </div>
+</div>
+
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top"><span class="prompt">&gt;</span>oxJOE8<span class="cursor"></span></a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#articles">Articles</a>
+      <a href="#vaults">Vaults</a>
+      <a href="#topics">Topics</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="search-btn" id="headerSearch" aria-label="بحث">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-status"><span class="dot"></span>root@oxjoe8:~$ ./publish --everything-i-learn</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Break.<br /><span class="l2">Learn.</span><br /><span class="l3">Publish.</span></h1>
+        <p class="hero-sub" lang="ar" dir="rtl" style="text-align:left">
+          أهلًا بيك في <b>oxJOE8</b> — هنا بنشر كل اللي بذاكره في السيكيورتي:
+          أبحاث، وWriteups للابات والماشينز، وملاحظات، وخزائن أوامر جاهزة للنسخ.
+          كل حاجة بتتعلّم هنا بتتوثّق هنا.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#articles">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            <span lang="ar">اقرأ المقالات</span>
+          </a>
+          <a class="btn btn-ghost" href="#vaults">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v2M12 14v2M8 12h2M14 12h2"/></svg>
+            <span lang="ar">افتح الخزائن</span>
+          </a>
+        </div>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-head">
+          <span class="tdot" style="background:#f472b6"></span>
+          <span class="tdot" style="background:#c084fc"></span>
+          <span class="tdot" style="background:#4ade80"></span>
+          <span style="margin-left:8px">oxjoe8@lab: ~/security</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+
+    <div class="stats" id="statsRow"></div>
+
+    <!-- COMMAND BAR -->
+    <div class="cmdbar">
+      <form class="cmdbar-row" id="cmdForm">
+        <span class="sigil">&gt;_</span>
+        <input id="cmdInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="type a command…  ( help , cd vaults , / )" aria-label="شريط الأوامر" />
+        <button class="cmd-run" type="submit">Run</button>
+      </form>
+      <div id="cmdOut" aria-live="polite"></div>
+    </div>
+    <div class="cmd-hints" id="cmdHints"></div>
+  </div>
+
+  <!-- ARTICLES -->
+  <section id="articles">
+    <div class="sec-tag">// 01 — ARTICLES</div>
+    <div class="sec-head" style="margin-top:10px">
+      <h2>Latest <span class="accent">Posts</span></h2>
+      <p lang="ar" dir="rtl" style="text-align:left">كل مقال هنا نتيجة مذاكرة وتجربة فعلية — اختار قسم وابدأ القراءة.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="articles" id="articlesGrid"></div>
+  </section>
+
+  <!-- VAULTS -->
+  <section id="vaults">
+    <div class="sec-tag">// 02 — VAULTS</div>
+    <div class="sec-head" style="margin-top:10px">
+      <h2>Command <span class="accent">Vaults</span></h2>
+      <p lang="ar" dir="rtl" style="text-align:left">خزائن الأوامر اللي برجع لها على طول — ابحث، انسخ، واشتغل. كل أمر معاه شرح عربي قصير.</p>
+    </div>
+    <div class="vault-tools">
+      <label class="vault-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="vaultSearch" type="search" placeholder="ابحث في الأوامر… nmap, ffuf, SUID" aria-label="بحث في الخزائن" />
+      </label>
+    </div>
+    <div id="vaultList"></div>
+    <div class="no-results" id="vaultEmpty" lang="ar" dir="rtl">
+      مفيش نتائج مطابقة لبحثك في الخزائن.<br />جرّب كلمة تانية زي <span class="mono">nmap</span> أو <span class="mono">sudo</span>.
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics">
+    <div class="sec-tag">// 03 — ROADMAP</div>
+    <div class="sec-head" style="margin-top:10px">
+      <h2>What I <span class="accent">Study</span></h2>
+      <p lang="ar" dir="rtl" style="text-align:left">المسارات اللي شغال عليها دلوقتي، وكل مسار هيتحول لمقالات وWriteups هنا أول بأول.</p>
+    </div>
+    <div class="topics" id="topicList"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-tag">// 04 — ABOUT</div>
+    <div class="about">
+      <div class="avatar" aria-hidden="true">&gt;_</div>
+      <div>
+        <h3>oxJOE8 <span class="mono" style="color:var(--pink-bright);font-size:15px">// security student</span></h3>
+        <p lang="ar" dir="rtl" style="text-align:left">
+          أنا بذاكر سيكيورتي، و<b>oxJOE8</b> هي المكان اللي بوثّق فيه الرحلة كلها:
+          اللي فهمته، واللي غلطت فيه، والأوامر اللي نفعتني. لو بتذاكر نفس الطريق،
+          هتلاقي هنا حاجة تفيدك — ولو لقيت غلطة، دي فرصة نتعلّم احنا الاتنين.
+        </p>
+        <div class="ethics">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+          <span lang="ar" dir="rtl" style="text-align:left">كل المحتوى هنا للدراسة والتطبيق على اللابات والأجهزة اللي معاك تصريح صريح تختبرها بس.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="mono">&gt; oxJOE8</span>
+    <span lang="ar">اتعلّم، جرّب، ووثّق.</span>
+    <span class="mono" style="margin-left:auto">exit 0 // stay curious</span>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="الرجوع لأعلى الصفحة">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="قارئ المقال">
+  <div class="reader-box">
+    <button class="reader-close" id="readerClose">← <span lang="ar">رجوع للمقالات</span></button>
+    <div id="readerContent"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============================================================
+   DATA — المقالات الجديدة بتتضاف هنا
+   كل مقال: { title, category: research|writeup|notes|tools,
+              excerpt, date, tags: [], body: "HTML" }
+   ============================================================ */
+var ARTICLES = [];
+
+var CATEGORIES = [
+  { id:"research", name:"Research", ar:"أبحاث وتعمّق في موضوعات السيكيورتي",
+    icon:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>' },
+  { id:"writeup", name:"Writeups", ar:"حل لابات وماشينز خطوة بخطوة",
+    icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>' },
+  { id:"notes", name:"Notes", ar:"ملاحظات سريعة من المذاكرة اليومية",
+    icon:'<path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' },
+  { id:"tools", name:"Tools", ar:"أدوات جرّبتها وإزاي بستخدمها",
+    icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>' }
+];
+
+var VAULTS = [
+  { name:"Recon & Scanning", color:"violet",
+    desc:"أوامر Nmap وRustScan لاكتشاف البورتات والخدمات — للدراسة والتطبيق على لاباتك والأجهزة اللي معاك تصريح تختبرها.",
+    items:[
+      { title:"فحص سريع بـ RustScan ثم Nmap", code:"rustscan -a <TARGET> -- -sC -sV -oN scans/rustscan.txt" },
+      { title:"Nmap — اكتشاف سريع للبورتات المفتوحة", code:"nmap -sC -sV -oN scans/initial.txt <TARGET>",
+        note:"-sC سكربتات افتراضية، -sV نسخ الخدمات، -oN حفظ النتيجة في ملف." },
+      { title:"Nmap — كل البورتات", code:"nmap -p- --min-rate 5000 -oN scans/allports.txt <TARGET>",
+        note:"بعدها اعمل -sC -sV على البورتات اللي طلعت بس، عشان متضيعش وقت." },
+      { title:"Nmap — UDP (البورتات المهمة بس)", code:"sudo nmap -sU --top-ports 50 -oN scans/udp.txt <TARGET>" }
+    ]},
+  { name:"Web Enumeration", color:"fuchsia",
+    desc:"Gobuster وffuf وWhatWeb وNikto لاكتشاف المجلدات والتقنيات — للدراسة والتطبيق على لاباتك والأجهزة اللي معاك تصريح تختبرها.",
+    items:[
+      { title:"Gobuster — اكتشاف مجلدات", code:"gobuster dir -u http://<TARGET> -w /usr/share/wordlists/dirb/common.txt -x php,txt,html -t 50 -o scans/gobuster.txt" },
+      { title:"ffuf — اكتشاف مجلدات بسرعة", code:"ffuf -u http://<TARGET>/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -mc 200,301,302,403" },
+      { title:"ffuf — اكتشاف Subdomains", code:'ffuf -u http://<TARGET> -H "Host: FUZZ.<DOMAIN>" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs <SIZE>',
+        note:"غيّر <SIZE> لحجم الرد الافتراضي عشان تفلتر النتائج الوهمية." },
+      { title:"WhatWeb — بصمة التقنيات", code:"whatweb http://<TARGET>" },
+      { title:"Nikto — فحص سريع للثغرات المعروفة", code:"nikto -h http://<TARGET> -o scans/nikto.txt" }
+    ]},
+  { name:"Linux Basics & Privesc Notes", color:"cyan",
+    desc:"أوامر أساسية لفحص الصلاحيات وSUID والـ Capabilities والـ Cron — للدراسة والتطبيق على لاباتك والأجهزة اللي معاك تصريح تختبرها.",
+    items:[
+      { title:"أنا مين وأقدر أعمل إيه؟", code:"id; whoami; hostname; uname -a\nsudo -l" },
+      { title:"ملفات SUID", code:"find / -perm -4000 -type f 2>/dev/null",
+        note:"قارن أي نتيجة غريبة مع GTFOBins قبل ما تجرّب." },
+      { title:"Capabilities", code:"getcap -r / 2>/dev/null" },
+      { title:"Cron jobs", code:"cat /etc/crontab; ls -la /etc/cron.*; crontab -l" },
+      { title:"ملفات قابلة للكتابة", code:"find / -writable -type f 2>/dev/null | grep -vE '^/(proc|sys|dev)'" },
+      { title:"بورتات بتسمع محليًا", code:"ss -tlnp\nnetstat -tlnp 2>/dev/null" }
+    ]}
+];
+
+var TOPICS = ["Recon & Scanning","Web Enumeration","Linux PrivEsc","Networking Basics",
+  "Web Vulnerabilities","CTF Writeups","Bash & Scripting","Active Directory","Forensics","Bug Bounty"];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+var totalCommands = VAULTS.reduce(function(n,v){return n+v.items.length;},0);
+
+/* ---------- boot sequence ---------- */
+(function(){
+  var boot=$("boot"), lines=$("bootLines"), bar=$("bootBarFill");
+  var seq=[
+    ["$ ./oxjoe8 --boot",""],
+    ["[+] loading matrix ......... ","ok","OK"],
+    ["[+] mounting vaults (3) .... ","ok","OK"],
+    ["[+] neon palette ........... ","hl","violet/pink"],
+    ["[+] articles queue ......... ","hl","ready"],
+    ["[✓] welcome to oxJOE8 — happy hacking","ok",""]
+  ];
+  var done=false;
+  function finish(){ if(done) return; done=true; bar.style.width="100%";
+    setTimeout(function(){ boot.classList.add("done");
+      setTimeout(function(){ boot.remove(); },650); }, reduced?0:220); }
+  boot.addEventListener("click",finish);
+  boot.addEventListener("keydown",finish);
+  if(reduced){ finish(); return; }
+  var i=0;
+  (function next(){
+    if(done) return;
+    if(i>=seq.length){ finish(); return; }
+    var row=seq[i];
+    lines.innerHTML += esc(row[0]) + (row[2] ? '<span class="'+row[1]+'">'+esc(row[2])+"</span>" : "") + "\n";
+    i++; bar.style.width = Math.round(i/seq.length*100)+"%";
+    setTimeout(next, i===seq.length?420:300);
+  })();
+  setTimeout(finish, 4200); /* safety */
+})();
+
+/* ---------- matrix rain ---------- */
+(function(){
+  var cv=$("matrix"), ctx=cv.getContext("2d");
+  var chars="01<>/\\{}[]#$%&*+=;:!?abcdefXYZ";
+  var cols=[], W, H, fs=15;
+  function size(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;
+    cols=[]; for(var x=0;x<W/fs;x++) cols.push(Math.random()*-60); }
+  size(); window.addEventListener("resize",size);
+  if(reduced){
+    ctx.font=fs+"px 'JetBrains Mono',monospace";
+    for(var i=0;i<cols.length;i++){ ctx.fillStyle="rgba(192,132,252,.5)";
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, Math.random()*H); }
+    return;
+  }
+  var last=0;
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(t-last<66) return; last=t;
+    ctx.fillStyle="rgba(7,3,15,.16)"; ctx.fillRect(0,0,W,H);
+    ctx.font=fs+"px 'JetBrains Mono',monospace";
+    for(var i=0;i<cols.length;i++){
+      var ch=chars[Math.floor(Math.random()*chars.length)];
+      ctx.fillStyle = Math.random()<.12 ? "rgba(244,114,182,.95)" : "rgba(168,85,247,.8)";
+      ctx.fillText(ch, i*fs, cols[i]*fs);
+      if(cols[i]*fs>H && Math.random()>.976) cols[i]=Math.random()*-30;
+      cols[i]++;
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- hero terminal typing ---------- */
+(function(){
+  var el=$("termBody");
+  var script=[
+    {cmd:"whoami", out:'<span class="v">oxJOE8</span> <span class="o">// security student</span>'},
+    {cmd:"ls ~/security", out:'<span class="g">research/</span>  <span class="g">writeups/</span>  <span class="g">notes/</span>  <span class="g">vaults/</span>'},
+    {cmd:"cat mission.txt", out:'<span class="o">learn it. break it (in the lab).</span>\n<span class="o">write it down. publish it.</span>'}
+  ];
+  function render(doneCmds, typing){
+    var html="";
+    doneCmds.forEach(function(s){
+      html+='<div><span class="p">oxjoe8@lab:~$</span> <span class="c">'+esc(s.cmd)+'</span></div>';
+      html+='<div>'+s.out.replace(/\n/g,"<br />")+'</div>';
+    });
+    if(typing!==null)
+      html+='<div><span class="p">oxjoe8@lab:~$</span> <span class="c">'+esc(typing)+'</span><span class="type-cursor"></span></div>';
+    el.innerHTML=html;
+  }
+  if(reduced){ render(script,null); return; }
+  var idx=0, done=[];
+  (function typeCmd(){
+    if(idx>=script.length){ render(done,""); return; }
+    var cmd=script[idx].cmd, n=0;
+    (function tick(){
+      render(done, cmd.slice(0,n));
+      if(n<=cmd.length){ n++; setTimeout(tick, 46); }
+      else setTimeout(function(){ done.push(script[idx]); idx++; render(done,""); setTimeout(typeCmd,420); }, 380);
+    })();
+  })();
+})();
+
+/* ---------- stats ---------- */
+(function(){
+  var stats=[
+    [ARTICLES.length,"مقال منشور"],
+    [VAULTS.length,"خزائن أوامر"],
+    [totalCommands,"أمر جاهز للنسخ"],
+    [CATEGORIES.length,"أقسام رئيسية"]
+  ];
+  $("statsRow").innerHTML=stats.map(function(s){
+    return '<div class="stat"><b>'+s[0]+'</b><span lang="ar">'+s[1]+'</span></div>';
+  }).join("");
+})();
+
+/* ---------- articles ---------- */
+var activeCat="all";
+function catCount(id){ return ARTICLES.filter(function(a){return a.category===id;}).length; }
+function renderTiles(){
+  $("tiles").innerHTML=CATEGORIES.map(function(c){
+    return '<button type="button" class="tile'+(activeCat===c.id?" active":"")+'" data-cat="'+c.id+'" aria-pressed="'+(activeCat===c.id)+'">'+
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+c.icon+'</svg>'+
+      '<b>'+c.name+'</b><span lang="ar" dir="rtl" style="text-align:left">'+c.ar+'</span>'+
+      '<span class="count">'+catCount(c.id)+' post'+(catCount(c.id)===1?"":"s")+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){
+    t.addEventListener("click",function(){
+      activeCat = activeCat===t.dataset.cat ? "all" : t.dataset.cat;
+      renderTiles(); renderArticles();
+/* ---------- bot-published articles from GitHub posts/ ---------- */
+(function(){
+  function mdHtml(t){
+    t=t.replace(/^---[\s\S]*?---\n/,'');
+    var out='',code=false;
+    t.split('\n').forEach(function(line){
+      if(line.indexOf('```')===0){out+=code?'</pre>':'<pre>';code=!code;return;}
+      if(code){out+=esc(line)+'\n';return;}
+      if(line.indexOf('# ')===0)out+='<h3>'+esc(line.slice(2))+'</h3>';
+      else if(line.indexOf('## ')===0)out+='<h4>'+esc(line.slice(3))+'</h4>';
+      else if(line.indexOf('- ')===0)out+='<p>• '+esc(line.slice(2)).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>';
+      else if(line.trim())out+='<p>'+esc(line).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')+'</p>';
+    });
+    if(code)out+='</pre>';
+    return out;
+  }
+  fetch('https://api.github.com/repos/oxJOE8/oxjoe8.github.io/contents/posts?ref=main')
+    .then(function(r){return r.ok?r.json():[];})
+    .then(function(files){
+      files=files.filter(function(f){return f.name.slice(-3)==='.md';}).reverse();
+      return Promise.all(files.map(function(f){
+        return fetch(f.download_url).then(function(r){return r.text();}).then(function(raw){
+          var title=(raw.match(/^title:\s*"?(.+?)"?\s*$/m)||raw.match(/^#\s+(.+)$/m)||[,'مقال'])[1];
+          var section=((raw.match(/^section:\s*(.+)$/m)||[,'notes'])[1]||'notes').trim().toLowerCase();
+          var summary=(raw.match(/^summary:\s*"?(.+?)"?\s*$/m)||[,''])[1];
+          ARTICLES.push({title:title,category:section,excerpt:summary,tags:[],date:'',body:mdHtml(raw),slug:f.name.replace(/\.md$/,'')});
+        });
+      }));
+    })
+    .then(function(){
+      if(ARTICLES.length){renderTiles();renderArticles();
+        var st=document.querySelector('#statsRow .stat b'); if(st)st.textContent=ARTICLES.length;
+        if(location.hash.indexOf('#post-')===0){
+          var slug=decodeURIComponent(location.hash.slice(6));
+          var a=ARTICLES.filter(function(x){return x.slug===slug;})[0];
+          if(a)openReader(a);
+        }
+      }
+    }).catch(function(){});
+})();
+
+    });
+  });
 }
-loadPosts();
-const c=document.getElementById('m'),x=c.getContext('2d');let W,H,cols,drops;
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
-size();addEventListener('resize',size);
-setInterval(()=>{x.fillStyle='rgba(7,3,19,.12)';x.fillRect(0,0,W,H);x.fillStyle='#a855f7';x.font='15px monospace';
-drops.forEach((y,i)=>{x.fillText('01<>/{}#$'[Math.floor(Math.random()*9)],i*18,y*18);drops[i]=y*18>H&&Math.random()>.976?0:y+1})},50);
-</script></body></html>
+function renderArticles(){
+  var list=ARTICLES.filter(function(a){return activeCat==="all"||a.category===activeCat;});
+  var grid=$("articlesGrid");
+  if(!list.length){
+    var catName = activeCat==="all" ? "" :
+      (CATEGORIES.filter(function(c){return c.id===activeCat;})[0]||{}).name;
+    grid.innerHTML='<div class="empty">'+
+      '<div class="big">$ ls articles/'+(catName?esc(catName.toLowerCase())+"/":"")+' <span class="pk">→ أول مقال جاي قريب</span></div>'+
+      '<p lang="ar" dir="rtl">القسم ده لسه بيتحضّر. أول مقالات oxJOE8 في الطريق — وفي الوقت ده، '+
+      'الخزائن تحت مليانة أوامر جاهزة تبدأ بيها على طول.</p>'+
+      '<p style="margin-top:20px"><a class="btn btn-primary" href="#vaults"><span lang="ar">افتح الخزائن</span></a></p></div>';
+    return;
+  }
+  grid.innerHTML=list.map(function(a,i){
+    var cat=(CATEGORIES.filter(function(c){return c.id===a.category;})[0]||{}).name||a.category;
+    return '<button type="button" class="card" data-idx="'+ARTICLES.indexOf(a)+'">'+
+      '<div class="card-cover">&gt;_ '+esc(cat.toLowerCase())+'/'+esc(a.date||"")+'</div>'+
+      '<div class="card-body"><h3>'+esc(a.title)+'</h3><p lang="ar" dir="rtl" style="text-align:left">'+esc(a.excerpt||"")+'</p>'+
+      '<div class="card-meta"><span class="chip">'+esc(cat)+'</span>'+
+      (a.tags||[]).map(function(t){return '<span class="chip">#'+esc(t)+'</span>';}).join("")+
+      '</div></div></button>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll(".card"),function(card){
+    card.addEventListener("click",function(){ openReader(ARTICLES[+card.dataset.idx]); });
+  });
+}
+function openReader(a){
+  if(!a) return;
+  var cat=(CATEGORIES.filter(function(c){return c.id===a.category;})[0]||{}).name||a.category;
+  $("readerContent").innerHTML=
+    '<div class="card-meta" style="margin-top:22px"><span class="chip">'+esc(cat)+'</span>'+
+    (a.date?'<span class="chip">'+esc(a.date)+'</span>':"")+
+    (a.tags||[]).map(function(t){return '<span class="chip">#'+esc(t)+'</span>';}).join("")+'</div>'+
+    '<h2>'+esc(a.title)+'</h2><div class="reader-body" lang="ar" dir="auto">'+(a.body||"")+'</div>';
+  $("reader").classList.add("open");
+  $("reader").scrollTop=0;
+  document.body.style.overflow="hidden";
+}
+function closeReader(){ $("reader").classList.remove("open"); document.body.style.overflow=""; }
+$("readerClose").addEventListener("click",closeReader);
+$("reader").addEventListener("click",function(e){ if(e.target===this) closeReader(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeReader(); });
+renderTiles(); renderArticles();
+
+/* ---------- vaults ---------- */
+var vaultIco='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v2M12 14v2M8 12h2M14 12h2"/></svg>';
+function renderVaults(filter){
+  var q=(filter||"").trim().toLowerCase(), any=false;
+  $("vaultList").innerHTML=VAULTS.map(function(v){
+    var items=v.items.filter(function(it){
+      return !q || (it.title+" "+it.code+" "+(it.note||"")+" "+v.name).toLowerCase().indexOf(q)>-1;
+    });
+    if(!items.length) return "";
+    any=true;
+    return '<div class="vault"><div class="vault-head">'+
+      '<div class="vault-ico">'+vaultIco+'</div>'+
+      '<div><h3>'+esc(v.name)+'</h3><p lang="ar" dir="rtl" style="text-align:left">'+esc(v.desc)+'</p></div>'+
+      '<span class="vault-count">'+items.length+' commands</span></div>'+
+      '<div class="vault-items">'+items.map(function(it){
+        return '<div class="vitem"><h4 lang="ar" dir="rtl" style="text-align:left">'+esc(it.title)+'</h4>'+
+          '<div class="code-row"><code>'+esc(it.code)+'</code>'+
+          '<button type="button" class="copy-btn" data-code="'+esc(it.code)+'">Copy</button></div>'+
+          (it.note?'<p class="note" lang="ar" dir="rtl" style="text-align:left">'+esc(it.note)+'</p>':"")+
+          '</div>';
+      }).join("")+'</div></div>';
+  }).join("");
+  $("vaultEmpty").classList.toggle("show",!any);
+  Array.prototype.forEach.call(document.querySelectorAll(".copy-btn"),function(btn){
+    btn.addEventListener("click",function(){ copyText(btn.dataset.code,btn); });
+  });
+}
+function copyText(text,btn){
+  function done(){ var old=btn.textContent; btn.textContent="Copied ✓"; btn.classList.add("done");
+    setTimeout(function(){ btn.textContent=old; btn.classList.remove("done"); },1600); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    ta.remove(); done();
+  }
+}
+$("vaultSearch").addEventListener("input",function(){ renderVaults(this.value); });
+renderVaults("");
+
+/* ---------- topics ---------- */
+$("topicList").innerHTML=TOPICS.map(function(t){
+  return '<span class="topic"><i></i>'+esc(t)+'</span>';
+}).join("");
+
+/* ---------- command bar ---------- */
+var cmdInput=$("cmdInput"), cmdOut=$("cmdOut");
+function printCmd(html){ cmdOut.innerHTML=html; cmdOut.classList.add("show"); }
+function goTo(id){ var el=$(id); if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth"}); }
+var SECTIONS={articles:"articles",posts:"articles",research:"articles",writeups:"articles",
+  notes:"articles",tools:"articles",vaults:"vaults",vault:"vaults",topics:"topics",
+  roadmap:"topics",about:"about",home:"top"};
+function runCommand(raw){
+  var input=(raw||"").trim(); if(!input) return;
+  var parts=input.split(/\s+/), cmd=parts[0].toLowerCase(), arg=parts.slice(1).join(" ").toLowerCase();
+  if(cmd==="help"||cmd==="?"){
+    printCmd('<span class="v">available commands:</span>\n'+
+      '  <span class="g">cd</span> &lt;section&gt;   articles · vaults · topics · about\n'+
+      '  <span class="g">ls</span>             list sections\n'+
+      '  <span class="g">search</span> &lt;word&gt;  search the vaults (try: search nmap)\n'+
+      '  <span class="g">random</span>         a random command from the vaults\n'+
+      '  <span class="g">stats</span>          blog numbers\n'+
+      '  <span class="g">whoami</span>         who runs this place\n'+
+      '  <span class="g">clear</span>          clear this output');
+  } else if(cmd==="ls"){
+    printCmd('<span class="g">articles/</span>  <span class="g">vaults/</span>  <span class="g">topics/</span>  <span class="g">about/</span>\n'+
+      '<span class="v">tip:</span> cd vaults');
+  } else if(cmd==="cd"){
+    var target=SECTIONS[arg.replace(/\/$/,"")];
+    if(target){ printCmd('<span class="g">→</span> ~/oxjoe8/'+esc(arg)); goTo(target); }
+    else printCmd('<span class="pk">cd:</span> no such section: '+esc(arg||"(empty)")+'\ntry: cd articles · cd vaults · cd about');
+  } else if(cmd==="search"||cmd==="grep"||cmd==="/"){
+    if(!arg){ printCmd('<span class="pk">usage:</span> search &lt;word&gt;   e.g. search ffuf'); return; }
+    $("vaultSearch").value=arg; renderVaults(arg); goTo("vaults");
+    printCmd('<span class="g">grep</span> -ri "'+esc(arg)+'" vaults/  <span class="v">→ results below</span>');
+  } else if(cmd==="random"){
+    var all=[]; VAULTS.forEach(function(v){ v.items.forEach(function(it){ all.push({v:v.name,it:it}); }); });
+    var pick=all[Math.floor(Math.random()*all.length)];
+    printCmd('<span class="v">['+esc(pick.v)+']</span> '+esc(pick.it.title)+'\n<span class="g">$</span> '+esc(pick.it.code));
+  } else if(cmd==="stats"){
+    printCmd('articles : <span class="g">'+ARTICLES.length+'</span>\n'+
+      'vaults   : <span class="g">'+VAULTS.length+'</span>\n'+
+      'commands : <span class="g">'+totalCommands+'</span>\n'+
+      'sections : <span class="g">'+CATEGORIES.length+'</span>');
+  } else if(cmd==="whoami"){
+    printCmd('<span class="v">oxJOE8</span> — security student, documenting everything I learn.');
+  } else if(cmd==="clear"){
+    cmdOut.classList.remove("show"); cmdOut.innerHTML="";
+  } else if(SECTIONS[cmd]){
+    printCmd('<span class="g">→</span> ~/oxjoe8/'+esc(cmd)); goTo(SECTIONS[cmd]);
+  } else {
+    /* أي كلمة تانية = بحث في الخزائن */
+    $("vaultSearch").value=input; renderVaults(input); goTo("vaults");
+    printCmd('<span class="v">searching vaults for</span> "'+esc(input)+'" <span class="v">…</span>  (type <span class="g">help</span> for commands)');
+  }
+}
+$("cmdForm").addEventListener("submit",function(e){
+  e.preventDefault(); runCommand(cmdInput.value); cmdInput.value="";
+});
+var HINTS=["help","cd vaults","cd articles","search nmap","random","stats","whoami"];
+$("cmdHints").innerHTML=HINTS.map(function(h){
+  return '<button type="button" class="hint" data-cmd="'+h+'">$ '+h+'</button>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll(".hint"),function(h){
+  h.addEventListener("click",function(){ runCommand(h.dataset.cmd); });
+});
+$("headerSearch").addEventListener("click",function(){
+  cmdInput.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  setTimeout(function(){ cmdInput.focus(); }, reduced?0:450);
+});
+document.addEventListener("keydown",function(e){
+  var tag=(document.activeElement||{}).tagName;
+  if(e.key==="/" && tag!=="INPUT" && tag!=="TEXTAREA"){
+    e.preventDefault(); cmdInput.focus();
+    cmdInput.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  }
+});
+
+/* ---------- back to top ---------- */
+var toTop=$("toTop");
+window.addEventListener("scroll",function(){
+  toTop.classList.toggle("show", window.scrollY>700);
+},{passive:true});
+toTop.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+});
+</script>
+</body>
+</html>
