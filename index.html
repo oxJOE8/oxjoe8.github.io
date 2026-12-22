@@ -10,7 +10,8 @@
 <meta property="og:description" content="Break. Learn. Publish. Vulnerability research, APT analysis, Web LLM Attacks and command vaults." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://oxjoe8.github.io/" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://oxjoe8.github.io/assets/hero-cover.webp" />
 <meta name="keywords" content="security, cybersecurity, vulnerability research, Web LLM Attacks, APT, writeups, oxJOE8" />
 <title>oxJOE8 — Security Blog</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -262,6 +263,10 @@
     background:rgba(24,11,51,.92);color:var(--violet-bright);display:none;align-items:center;justify-content:center;box-shadow:var(--glow)}
   #toTop.show{display:inline-flex}
 
+.hero-cover{margin:22px 0 8px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--glow);line-height:0}
+  .hero-cover img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center}
+  @media(max-width:760px){.hero-cover{border-radius:18px;margin-top:14px}.hero-cover img{aspect-ratio:4/3;object-position:68% center}}
+  @media(max-width:420px){.hero-cover img{aspect-ratio:1/1;object-position:72% center}}
   /* article reader */
   .reader{position:fixed;inset:0;z-index:40;background:rgba(4,1,9,.86);backdrop-filter:blur(8px);
     display:none;overflow-y:auto;padding:26px 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -315,6 +320,7 @@
 
 <main class="wrap" id="top">
 
+  <div class="hero-cover"><img src="assets/hero-cover.webp" alt="oxJOE8 — Break. Learn. Publish. Eng. Youssef Mohammed El-Sayed, Penetration Tester" /></div>
   <!-- HERO -->
   <div class="hero">
     <span class="hero-status"><span class="dot"></span>root@oxjoe8:~$ ./publish --everything-i-learn</span>
