@@ -288,6 +288,16 @@
     .dot,.logo .cursor,.boot-logo .cursor,.type-cursor{animation:none}
     .btn,.tile,.card{transition:none}
   }
+
+  /* mockup redesign */
+  header{background:rgba(7,3,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .sec-head h2{font-size:clamp(30px,5vw,44px);border-left:4px solid var(--pink);padding-left:14px}
+  .articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:linear-gradient(180deg,rgba(24,11,51,.92),rgba(10,4,24,.96));border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+  .vault{background:linear-gradient(180deg,rgba(24,11,51,.85),rgba(10,4,24,.95));border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  footer{border-top:1px solid var(--line-soft);margin-top:40px}
 </style>
 </head>
 <body>
@@ -420,7 +430,7 @@
       <img src="assets/youssef-avatar.jpg" alt="Eng. Youssef Mohammed El-Sayed" style="width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:var(--glow)" />
       <div>
         <div class="mono" style="color:var(--pink-bright);font-size:14px">// whoami</div>
-        <h3 style="margin:8px 0">Eng. Youssef Mohammed El-Sayed</h3>
+        <h3 style="margin:8px 0">Eng: Joea Mohammed</h3>
         <p style="line-height:1.9;color:#e6dcff">
           Computer Science student and penetration tester. Red Team &amp; Bug Bounty hunter in the making, CTF player by night.
           I break things to understand them — hunting vulnerabilities, hardening websites,
