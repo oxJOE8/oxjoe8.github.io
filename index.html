@@ -664,7 +664,7 @@ function renderTiles(){
   });
 }
 var articleQuery="";
-var COVERS={"يعني-إيه-web-llm-attacks":"assets/cover-web-llm.webp","cve-2026-138442-servicenow-sandbox-escape":"assets/cover-cve.webp","charming-kitten-dream-job":"assets/cover-charming.webp","stored-xss-modern-web-apps":"assets/cover-xss.svg","nmap-masterclass-scanning":"assets/cover-nmap.svg","linux-privilege-escalation-checklist":"assets/cover-privesc.svg"};
+var COVERS={"يعني-إيه-web-llm-attacks":"assets/cover-web-llm.webp","cve-2026-138442-servicenow-sandbox-escape":"assets/cover-cve.webp","charming-kitten-dream-job":"assets/cover-charming.webp","stored-xss-modern-web-apps":"assets/cover-xss.webp","nmap-masterclass-scanning":"assets/cover-nmap.webp","linux-privilege-escalation-checklist":"assets/cover-privesc.webp"};
 function renderArticles(){
   var list=ARTICLES.filter(function(a){return (activeCat==="all"||a.category===activeCat) && (!articleQuery || (a.title+" "+(a.excerpt||"")+" "+(a.tags||[]).join(" ")).toLowerCase().indexOf(articleQuery)>-1);});
   var grid=$("articlesGrid");
