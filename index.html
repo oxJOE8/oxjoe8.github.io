@@ -461,7 +461,7 @@
 <footer>
   <div class="wrap foot-in">
     <span class="mono">&gt; oxJOE8</span>
-    <span lang="ar">اتعلّم، جرّب، ووثّق.</span>
+    <span>Eng: Youssef Mohammed El-Sayed</span><span lang="ar">اتعلّم، جرّب، ووثّق.</span>
     <span class="mono" style="margin-left:auto">exit 0 // stay curious</span>
   </div>
 </footer>
@@ -664,7 +664,7 @@ function renderTiles(){
   });
 }
 var articleQuery="";
-var COVERS={"يعني-إيه-web-llm-attacks":"assets/cover-web-llm.webp","cve-2026-138442-servicenow-sandbox-escape":"assets/cover-cve.webp","charming-kitten-dream-job":"assets/cover-charming.webp"};
+var COVERS={"يعني-إيه-web-llm-attacks":"assets/cover-web-llm.webp","cve-2026-138442-servicenow-sandbox-escape":"assets/cover-cve.webp","charming-kitten-dream-job":"assets/cover-charming.webp","stored-xss-modern-web-apps":"assets/cover-xss.svg","nmap-masterclass-scanning":"assets/cover-nmap.svg","linux-privilege-escalation-checklist":"assets/cover-privesc.svg"};
 function renderArticles(){
   var list=ARTICLES.filter(function(a){return (activeCat==="all"||a.category===activeCat) && (!articleQuery || (a.title+" "+(a.excerpt||"")+" "+(a.tags||[]).join(" ")).toLowerCase().indexOf(articleQuery)>-1);});
   var grid=$("articlesGrid");
@@ -683,6 +683,7 @@ function renderArticles(){
     return '<button type="button" class="card" data-idx="'+ARTICLES.indexOf(a)+'">'+
       (a.slug&&COVERS[a.slug]?'<img src="'+COVERS[a.slug]+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">':'<div class="card-cover">&gt;_ '+esc(cat.toLowerCase())+'/'+esc(a.date||"")+'</div>')+
       '<div class="card-body"><h3>'+esc(a.title)+'</h3><p lang="ar" dir="rtl" style="text-align:left">'+esc(a.excerpt||"")+'</p>'+
+      '<div style="display:flex;align-items:center;gap:9px;margin-top:12px"><img src="assets/youssef-avatar.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--line)"><span>Eng: Joea</span></div>'+
       '<div class="card-meta"><span class="chip">'+esc(cat)+'</span>'+
       (a.tags||[]).map(function(t){return '<span class="chip">#'+esc(t)+'</span>';}).join("")+
       '</div></div></button>';
