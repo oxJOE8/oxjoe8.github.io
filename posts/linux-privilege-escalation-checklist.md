@@ -9,6 +9,8 @@ status: published
 
 # Linux Privilege Escalation: My Go-To Checklist
 
+![Cover](assets/cover-privesc.webp)
+
 ![Linux privilege escalation flow](assets/privesc-flow.svg)
 
 Privilege escalation is enumeration plus patience. The system usually tells you where it is weak; your job is to listen in the right order.
@@ -82,3 +84,42 @@ Backups, notes, and config files often contain credentials in CTFs and real misc
 - Patch the kernel and monitor privilege changes
 
 *Educational content for labs and CTFs. Test only on systems you own or are authorized to assess.*
+
+## Deep dive: automated enumeration
+
+In labs, tools speed up the checklist:
+
+```bash
+# LinPEAS (lab use)
+./linpeas.sh
+
+# Manual quick wins
+env
+history
+cat ~/.bash_history
+ls -la /opt /srv /var/www 2>/dev/null
+```
+
+Automation finds candidates; understanding confirms them. Always verify manually before claiming escalation.
+
+## Password and credential hunting
+
+```bash
+grep -R -i "password" /var/www /opt 2>/dev/null | head -20
+find / -name "*.conf" -readable 2>/dev/null | head -20
+```
+
+Config files, backups, and scripts with embedded credentials are common in CTFs and real misconfigurations.
+
+## Kernel and software versions
+
+```bash
+uname -r
+cat /etc/os-release
+```
+
+Old kernels and vulnerable services matter, but check the boring misconfigurations first. They are more common and more reliable.
+
+## After escalation
+
+In a real authorized engagement, document the path, prove impact minimally, and recommend fixes: least privilege, remove SUID, secure cron, rotate exposed credentials, and monitor privilege changes.

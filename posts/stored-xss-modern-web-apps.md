@@ -9,6 +9,8 @@ status: published
 
 # Stored XSS in Modern Web Apps: From Discovery to Exploitation
 
+![Cover](assets/cover-xss.webp)
+
 ![Stored XSS flow](assets/xss-flow.svg)
 
 Stored Cross-Site Scripting happens when user input is saved by the application and later rendered in another user's browser without proper encoding. Unlike reflected XSS, the payload waits. Every visitor who opens the page becomes a victim.
@@ -68,3 +70,33 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none
 Stored XSS is a trust bug: the application trusts stored data because it came from its own database. Encode on output, every time, no exceptions.
 
 *Educational content. Test only on systems you own or are authorized to assess.*
+
+## Deep dive: contexts matter
+
+The same payload behaves differently depending on where it lands:
+
+- **HTML context:** tags and event handlers matter.
+- **Attribute context:** breaking out of quotes matters.
+- **JavaScript context:** string escapes matter.
+- **URL context:** `javascript:` schemes matter.
+
+That is why one generic filter fails. Encoding must match the context where data is rendered.
+
+## Blind stored XSS
+
+Sometimes the payload fires in a place you cannot see, like an admin panel. In authorized testing, blind XSS is confirmed with a callback you control, proving execution in the victim browser. Defenders should treat user data in admin views as hostile by default.
+
+## Checklist for hunters (labs and authorized programs)
+
+1. Map every input that is stored and displayed elsewhere.
+2. Test rendering in each viewer role, especially admin.
+3. Check markdown, SVG uploads, and file names.
+4. Confirm impact without harming real users.
+5. Report with a clear reproduction and fix: output encoding plus CSP.
+
+## Checklist for developers
+
+- Escape by default, sanitize rich text with DOMPurify.
+- Never build HTML strings from user data.
+- Review every `innerHTML` in code review.
+- Add CSP and test it in report-only mode first.
