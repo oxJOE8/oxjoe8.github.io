@@ -642,6 +642,7 @@ function renderTiles(){
   });
 }
 var articleQuery="";
+var COVERS={"يعني-إيه-web-llm-attacks":"assets/cover-web-llm.webp","cve-2026-138442-servicenow-sandbox-escape":"assets/cover-cve.webp","charming-kitten-dream-job":"assets/cover-charming.webp"};
 function renderArticles(){
   var list=ARTICLES.filter(function(a){return (activeCat==="all"||a.category===activeCat) && (!articleQuery || (a.title+" "+(a.excerpt||"")+" "+(a.tags||[]).join(" ")).toLowerCase().indexOf(articleQuery)>-1);});
   var grid=$("articlesGrid");
@@ -658,7 +659,7 @@ function renderArticles(){
   grid.innerHTML=list.map(function(a,i){
     var cat=(CATEGORIES.filter(function(c){return c.id===a.category;})[0]||{}).name||a.category;
     return '<button type="button" class="card" data-idx="'+ARTICLES.indexOf(a)+'">'+
-      '<div class="card-cover">&gt;_ '+esc(cat.toLowerCase())+'/'+esc(a.date||"")+'</div>'+
+      (a.slug&&COVERS[a.slug]?'<img src="'+COVERS[a.slug]+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">':'<div class="card-cover">&gt;_ '+esc(cat.toLowerCase())+'/'+esc(a.date||"")+'</div>')+
       '<div class="card-body"><h3>'+esc(a.title)+'</h3><p lang="ar" dir="rtl" style="text-align:left">'+esc(a.excerpt||"")+'</p>'+
       '<div class="card-meta"><span class="chip">'+esc(cat)+'</span>'+
       (a.tags||[]).map(function(t){return '<span class="chip">#'+esc(t)+'</span>';}).join("")+
