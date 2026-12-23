@@ -3,6 +3,9 @@
 <title>oxJOE8 — Security Blog</title>
 <link>https://oxjoe8.github.io/</link>
 <description>Break. Learn. Publish. Vulnerability research, APT analysis and Web LLM Attacks.</description>
+<item><title>Stored XSS in Modern Web Apps</title><link>https://oxjoe8.github.io/#post-stored-xss-modern-web-apps</link><guid>https://oxjoe8.github.io/#post-stored-xss-modern-web-apps</guid></item>
+<item><title>Nmap Masterclass: Scanning Like a Pro Pentester</title><link>https://oxjoe8.github.io/#post-nmap-masterclass-scanning</link><guid>https://oxjoe8.github.io/#post-nmap-masterclass-scanning</guid></item>
+<item><title>Linux Privilege Escalation: My Go-To Checklist</title><link>https://oxjoe8.github.io/#post-linux-privilege-escalation-checklist</link><guid>https://oxjoe8.github.io/#post-linux-privilege-escalation-checklist</guid></item>
 <item><title>Charming Kitten and the Dream Job Trap</title><link>https://oxjoe8.github.io/#post-charming-kitten-dream-job</link><guid>https://oxjoe8.github.io/#post-charming-kitten-dream-job</guid></item>
 <item><title>CVE-2026-138442: ServiceNow AI Platform Sandbox Escape</title><link>https://oxjoe8.github.io/#post-cve-2026-138442-servicenow-sandbox-escape</link><guid>https://oxjoe8.github.io/#post-cve-2026-138442-servicenow-sandbox-escape</guid></item>
 <item><title>يعني إيه Web LLM Attacks؟</title><link>https://oxjoe8.github.io/#post-يعني-إيه-web-llm-attacks</link><guid>https://oxjoe8.github.io/#post-يعني-إيه-web-llm-attacks</guid></item>
