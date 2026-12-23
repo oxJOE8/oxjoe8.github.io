@@ -749,11 +749,15 @@ var _as=document.getElementById("articleSearch"); if(_as)_as.addEventListener("i
     .then(function(){
       if(ARTICLES.length){renderTiles();renderArticles();
         var st=document.querySelector('#statsRow .stat b'); if(st)st.textContent=ARTICLES.length;
-        if(location.hash.indexOf('#post-')===0){
-          var slug=decodeURIComponent(location.hash.slice(6));
-          var a=ARTICLES.filter(function(x){return x.slug===slug;})[0];
-          if(a)openReader(a);
+        function openFromHash(){
+          if(location.hash.indexOf('#post-')===0){
+            var slug=decodeURIComponent(location.hash.slice(6));
+            var a=ARTICLES.filter(function(x){return x.slug===slug;})[0];
+            if(a)openReader(a);
+          }
         }
+        openFromHash();
+        window.addEventListener('hashchange',openFromHash);
       }
     }).catch(function(){});
 })();
